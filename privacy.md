@@ -7,7 +7,7 @@ permalink: /privacy/
 # E-HT Weight Loss — Privacy Policy
 
 **Effective date:** May 27, 2026
-**Last updated:** October 26, 2026
+**Last updated:** November 5, 2026
 
 This document describes how the E-HT Weight Loss Android app
 ("the app") handles your data. It is written in plain English
@@ -138,17 +138,17 @@ sent. It is deliberately not the same acceptance as the voice one,
 because the voice notice tells you the audio never leaves your
 device and photo logging is the opposite case. You can re-read it,
 or make it appear again, under
-**Settings → Meal input → Log from a photo**. On iPhone the system
+**Settings → About & Legal → Photo meal logging**. On iPhone the system
 camera and photo-library prompts carry the same explanation.
 
-If you would rather it were not possible at all, photo logging can
-be switched off entirely in that same place.
+Photo logging only runs when you tap the camera button. If you never
+tap it, no photo is ever taken or sent.
 
 If you'd rather not have meal descriptions or photos leave your
 device, you can avoid voice, text and photo meal logging entirely.
-Photo logging can be switched off outright under
-**Settings → Meal input**, and you can log meals manually through
-the "Saved meals" flow, which performs no network calls.
+Photo logging only runs when you tap the camera button, and you can
+log meals manually through the "Saved meals" flow, which performs no
+network calls.
 
 One thing that is not meal logging, for completeness. If you have
 saved a key, the app asks that provider **which models it currently
@@ -591,7 +591,7 @@ Nothing else about you is kept anywhere.
   microphone. To stop sending anything to an AI provider, avoid
   voice, text and photo meal logging.
 - **Opt out of optional features** — Voice meal logging, text
-  meal logging, photo meal logging (Settings → Meal input),
+  meal logging, photo meal logging (used only when you tap the camera button),
   Health Connect reads (steps and sleep), email backup, leaderboards,
   and notifications are all individually optional. The app remains functional with all
   of them disabled. Leaderboards themselves are all or nothing: turning
