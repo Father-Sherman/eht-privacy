@@ -7,7 +7,7 @@ permalink: /privacy/
 # E-HT Weight Loss — Privacy Policy
 
 **Effective date:** May 27, 2026
-**Last updated:** November 5, 2026
+**Last updated:** December 2, 2026
 
 This document describes how the E-HT Weight Loss Android app
 ("the app") handles your data. It is written in plain English
@@ -33,8 +33,8 @@ If you set up **email backup**, your backup file is emailed to an
 address you choose through a mail service (Resend); that is off unless
 you set it up.
 E-HT also checks whether a newer version is out: once a day with
-GitHub for download-page installs, or through Google Play for Play
-installs. That check sends nothing about you, and you can turn it off
+GitHub for download-page installs, through Google Play for Play
+installs, or once a day with Apple's App Store on iPhone. That check sends nothing about you, and you can turn it off
 in Settings.
 If you turn on **leaderboards**, a daily summary (a display name you
 choose, whether each day was a win, a loss or neither, and your streak)
@@ -302,6 +302,15 @@ E-HT can tell you when a new version is out.
 - **If you installed E-HT from Google Play**: Google Play does the
   checking, through the Play Store app already on your phone, the same
   way it handles any app update. E-HT sends nothing of its own.
+- **On iPhone**: about once a day, E-HT asks Apple's public App Store
+  lookup which version of E-HT is the newest.
+  - **Sent**: an ordinary web request naming E-HT, from your phone's
+    internet (IP) address. Nothing about you goes with it: no account,
+    no ID, no settings, and nothing you have logged.
+  - **Receiver**: [Apple](https://www.apple.com). Subject to
+    [Apple's Privacy Policy](https://www.apple.com/legal/privacy/).
+  - **Not sent to the developer.** If a newer version is out, tapping
+    **Update** opens E-HT's App Store page.
 - **How to stop**: turn off **Settings → About & Legal → Check for
   updates**. E-HT then never checks.
 
