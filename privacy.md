@@ -62,8 +62,9 @@ access to your unlocked phone.
 | Profile | Sex, date of birth, height, goal mode (loss / gain / maintain), body fat percentage |
 | Weight history | Each weigh-in you log, with timestamp, and (if you connect Health Connect or Apple Health) the weigh-ins brought in from it |
 | Body measurements | Waist, neck, chest, hip, biceps, thigh circumferences, and body fat readings from a smart scale brought in from Health Connect or Apple Health |
-| Meals | Food name, portion size, kcal, protein, carbs, fat, timestamp |
-| Workouts | Activity type, duration, estimated kcal, timestamp |
+| Meals | Food name, portion size, kcal, protein, carbs, fat, timestamp, and (only if you turn it on) meals brought in from other apps through Health Connect |
+| Workouts | Activity type, duration, estimated kcal, timestamp, and (if you turn it on) workouts brought in from other apps through Health Connect |
+| Other health readings | Only if you turn on "Water, heart rate and other health data": water, resting heart rate, heart rate variability, VO2 max, blood pressure, blood glucose, blood oxygen, breathing rate, bone mass, body water, lean mass, active calories, resting metabolic rate and height, brought in from Health Connect |
 | Daily summaries | Total consumed / expended kcal per day, your "win / lose / neutral" sentiment |
 | Sleep history | Total sleep minutes per night, start and end times when available |
 | Step counts | Daily step totals from your phone's step sensor or Health Connect |
@@ -381,8 +382,10 @@ an average or a latest value), never as a list of your days.
 screen names it. Whether a day is a win or a loss, your activity
 calories, your deficit and the Audit's on-target and activity counts
 are partly calculated from the calories you burned through your steps,
-and your steps can come from Health Connect. Your step count itself is
-never sent. **Your sleep can come from Health Connect**: if it does,
+and your steps can come from Health Connect. Workouts and meals you
+bring in from other apps through Health Connect count the same as ones
+you type, so they also change those numbers and how many workouts you
+logged each day. Your step count itself is never sent. **Your sleep can come from Health Connect**: if it does,
 how long you slept each night is Health Connect data when E-HT sends
 it. These are
 the only Health Connect values that go to the leaderboard server as
@@ -402,8 +405,8 @@ as below).
 the calories you ate, step counts, the times you went to bed or woke
 up, sleep stages, meals, photos, goal type, goal weight,
 date of birth, sex, height, your bodyweight (though your groups can
-work it out from your lifts, as above), or any other Health Connect
-value.
+work it out from your lifts, as above), water, heart rate or any of the
+other health readings, or any other Health Connect value.
 
 - **Who runs it**: the leaderboard server is run for E-HT by **Josh
   Gee**, at `externalhypothalamus-lb.com`. Everything sent to it passes
@@ -459,9 +462,9 @@ value.
 
 ## Health Connect
 
-The app can optionally use Health Connect for steps, sleep, and
-weight and body fat. Each is requested separately and entirely
-optional — the app works without any of them:
+The app can optionally use Health Connect for steps, sleep, weight
+and body fat, workouts, meals and other health readings. Each is
+entirely optional — the app works without any of them:
 
 - **Steps** — granted from **Settings → Permissions → Health
   Connect · Steps**. Used to display your daily step count, compute
@@ -480,6 +483,30 @@ optional — the app works without any of them:
   so you don't have to type them, and can **write** the weigh-ins you
   type into E-HT back to Health Connect so your other apps see them.
   Each side has its own switch, and both can be turned off.
+- **Workouts, meals, measurements and other health readings** —
+  requested in the same Health Connect screen as weight, where you
+  choose what to allow. Each has its own switch in **Settings →
+  Permissions**, under Health Connect:
+  - **Workouts from other apps**: workouts recorded by other apps (for
+    example a run from a watch) are copied into E-HT's workout log, so
+    E-HT counts their calories. You can edit or delete them in E-HT;
+    a deleted one is not brought in again.
+  - **Meals from other apps**: off unless you turn it on. Meals logged
+    in other apps are copied into E-HT's food log. A meal you log in
+    both places counts twice.
+  - **Water, heart rate and other health data**: water, resting heart
+    rate, heart rate variability, VO2 max, blood pressure, blood
+    glucose, blood oxygen, breathing rate, bone mass, body water, lean
+    mass, active calories, resting metabolic rate and height are copied
+    into E-HT to show you. They never change E-HT's calorie numbers.
+    Height is also used to fill in your profile when it is empty.
+  - **My meals** and **My workouts** (sending): each meal and workout
+    you log in E-HT (name, time, calories, protein, carbs and fat; the
+    workout's type, start and end, and the calories E-HT credits it) is
+    written to Health Connect, and changed or removed there when you
+    edit or delete it in E-HT.
+  - **My weight and measurements** (sending) also writes your height
+    and the body fat E-HT works out from your tape measurements.
 
 **On iPhone, Apple Health.** E-HT uses Apple Health (HealthKit) only
 for weight and body fat, and only if you tap **Connect** in
@@ -501,28 +528,31 @@ app.
 Health Connect data is read directly from Health Connect on your
 phone and used on your phone. Writing a weigh-in to Health Connect
 also happens on your phone. The app **never** sends a Health
-Connect value (a step count, a sleep record, a weight or a body fat
-reading) to the developer or any server, with two exceptions you
+Connect value (a step count, a sleep record, a weight, a body fat
+reading, a workout, a meal or another health reading) to the developer or any server, with two exceptions you
 choose yourself: your own backup, and how long you slept each night
 if you turn on leaderboards. If you set up email backup (Section 4),
 the backup file includes your step, sleep, weight and body fat
-history and is emailed to the address you chose. Weight and body fat
+history, and the workouts, meals and health readings brought in, and is
+emailed to the address you chose. Weight and body fat
 are never sent to the leaderboard server.
 
 If you turn on leaderboards (Section 6) and agree to its consent
 screen, which names Health Connect, E-HT sends each day's win or loss,
 your activity calories, your deficit and some Audit counts, and these
-can depend on your Health Connect steps. It also sends how long you
+can depend on your Health Connect steps and on workouts and meals
+brought in from Health Connect. It also sends how long you
 slept each night, which can come from Health Connect. Step counts and
 the times you went to bed or woke up are never sent. Leaderboards share all of this or
 nothing, so the only way to stop it is to turn leaderboards off.
 Section 6 explains exactly what is sent.
 
 Health Connect data the app has copied into its local database
-(your step, sleep, weight and body fat history) is deleted when you
-uninstall the app, the same as all other local data. Weigh-ins E-HT
-wrote to Health Connect stay there until you delete them in Health
-Connect. You can revoke any Health Connect permission at any time
+(your step, sleep, weight and body fat history, and the workouts,
+meals and health readings brought in) is deleted when you uninstall
+the app, the same as all other local data. Weigh-ins, meals, workouts,
+height and body fat E-HT wrote to Health Connect stay there until you
+delete them in Health Connect. You can revoke any Health Connect permission at any time
 through the Health Connect section of your phone's settings; revoking
 simply stops new reads (or writes) and the affected feature falls
 back to its non-Health-Connect behavior (phone step sensor;
@@ -538,7 +568,7 @@ motion-inferred sleep; typing your weight).
 | **Camera** | Two separate features. Progress photos are stored only in the app's private folder and are never transmitted. Meal photos, if you use photo meal logging, are sent to your configured AI provider to identify the food (see Section 1) and are not stored afterwards. |
 | **Notifications** (`POST_NOTIFICATIONS`) | Optional meal-logging reminders and weekly backup reminders. |
 | **Activity recognition** (`ACTIVITY_RECOGNITION`) | Reading the phone's hardware step counter. |
-| **Health Connect** (`health.READ_STEPS`, `health.READ_SLEEP`, `health.READ_WEIGHT`, `health.READ_BODY_FAT`, `health.WRITE_WEIGHT`) | Pulling step and sleep data when you enable the Sleep shield; reading weight and body fat, and writing the weigh-ins you type, when you connect Health Connect. |
+| **Health Connect** (`health.READ_STEPS`, `health.READ_SLEEP`, `health.READ_WEIGHT`, `health.READ_BODY_FAT`, `health.WRITE_WEIGHT`, `health.WRITE_BODY_FAT`, `health.READ_HEIGHT`, `health.WRITE_HEIGHT`, `health.READ_EXERCISE`, `health.WRITE_EXERCISE`, `health.READ_ACTIVE_CALORIES_BURNED`, `health.WRITE_ACTIVE_CALORIES_BURNED`, `health.READ_NUTRITION`, `health.WRITE_NUTRITION`, `health.READ_HYDRATION`, `health.READ_RESTING_HEART_RATE`, `health.READ_HEART_RATE_VARIABILITY`, `health.READ_VO2_MAX`, `health.READ_BLOOD_PRESSURE`, `health.READ_BLOOD_GLUCOSE`, `health.READ_OXYGEN_SATURATION`, `health.READ_RESPIRATORY_RATE`, `health.READ_BONE_MASS`, `health.READ_BODY_WATER_MASS`, `health.READ_LEAN_BODY_MASS`, `health.READ_BASAL_METABOLIC_RATE`) | Pulling step and sleep data when you enable the Sleep shield; reading weight and body fat, and writing the weigh-ins you type, when you connect Health Connect; bringing in and sending workouts and meals, sending height and tape body fat, and bringing in the other health readings, each behind its own switch. |
 | **Apple Health** (iPhone: read weight and body fat, write weight) | Reading weight and body fat, and writing the weigh-ins you type, when you connect Apple Health. |
 | **Exact alarms** (`SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM`) | Scheduling the optional blocking meal alarm at a specific time. |
 
