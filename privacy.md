@@ -7,7 +7,7 @@ permalink: /privacy/
 # E-HT Weight Loss — Privacy Policy
 
 **Effective date:** May 27, 2026
-**Last updated:** December 2, 2026
+**Last updated:** December 3, 2026
 
 This document describes how the E-HT Weight Loss Android app
 ("the app") handles your data. It is written in plain English
@@ -60,8 +60,8 @@ access to your unlocked phone.
 | Category | Examples |
 |---|---|
 | Profile | Sex, date of birth, height, goal mode (loss / gain / maintain), body fat percentage |
-| Weight history | Each weigh-in you log, with timestamp |
-| Body measurements | Waist, neck, chest, hip, biceps, thigh circumferences |
+| Weight history | Each weigh-in you log, with timestamp, and (if you connect Health Connect or Apple Health) the weigh-ins brought in from it |
+| Body measurements | Waist, neck, chest, hip, biceps, thigh circumferences, and body fat readings from a smart scale brought in from Health Connect or Apple Health |
 | Meals | Food name, portion size, kcal, protein, carbs, fat, timestamp |
 | Workouts | Activity type, duration, estimated kcal, timestamp |
 | Daily summaries | Total consumed / expended kcal per day, your "win / lose / neutral" sentiment |
@@ -459,9 +459,9 @@ value.
 
 ## Health Connect
 
-The app can optionally read two record types from Health Connect.
-Each is **read-only**, requested separately, and entirely optional —
-the app works without either:
+The app can optionally use Health Connect for steps, sleep, and
+weight and body fat. Each is requested separately and entirely
+optional — the app works without any of them:
 
 - **Steps** — granted from **Settings → Permissions → Health
   Connect · Steps**. Used to display your daily step count, compute
@@ -473,14 +473,28 @@ the app works without either:
   **Sleep shield** feature. Used to display your nightly sleep
   duration and warn you when sleep is short during a calorie
   deficit.
+- **Weight and body fat** — requested when you tap **Connect** in
+  **Settings → Health Connect**, or **Fill in from Health Connect**
+  when you first set up the app. E-HT **reads** your weight and body
+  fat (for example from a smart scale that syncs to Samsung Health),
+  so you don't have to type them, and can **write** the weigh-ins you
+  type into E-HT back to Health Connect so your other apps see them.
+  Each side has its own switch, and both can be turned off.
+
+On iPhone, the same applies to **Apple Health** once E-HT supports
+it: reading weight and body fat, and writing the weigh-ins you type,
+only if you connect it.
 
 Health Connect data is read directly from Health Connect on your
-phone and used on your phone. The app **never** sends a Health
-Connect value (a step count or a sleep record) to the developer or
-any third party, with two exceptions you choose yourself: your own
-backup, and how long you slept each night if you turn on leaderboards. If
-you set up email backup (Section 4), the backup file includes your step
-and sleep history and is emailed to the address you chose.
+phone and used on your phone. Writing a weigh-in to Health Connect
+also happens on your phone. The app **never** sends a Health
+Connect value (a step count, a sleep record, a weight or a body fat
+reading) to the developer or any server, with two exceptions you
+choose yourself: your own backup, and how long you slept each night
+if you turn on leaderboards. If you set up email backup (Section 4),
+the backup file includes your step, sleep, weight and body fat
+history and is emailed to the address you chose. Weight and body fat
+are never sent to the leaderboard server.
 
 If you turn on leaderboards (Section 6) and agree to its consent
 screen, which names Health Connect, E-HT sends each day's win or loss,
@@ -492,12 +506,14 @@ nothing, so the only way to stop it is to turn leaderboards off.
 Section 6 explains exactly what is sent.
 
 Health Connect data the app has copied into its local database
-(your step and sleep history) is deleted when you uninstall the
-app, the same as all other local data. You can revoke either
-Health Connect permission at any time through the Health Connect
-section of your phone's settings; revoking simply stops new reads
-and the affected feature falls back to its non-Health-Connect
-behavior (phone step sensor; motion-inferred sleep).
+(your step, sleep, weight and body fat history) is deleted when you
+uninstall the app, the same as all other local data. Weigh-ins E-HT
+wrote to Health Connect stay there until you delete them in Health
+Connect. You can revoke any Health Connect permission at any time
+through the Health Connect section of your phone's settings; revoking
+simply stops new reads (or writes) and the affected feature falls
+back to its non-Health-Connect behavior (phone step sensor;
+motion-inferred sleep; typing your weight).
 
 ---
 
@@ -509,7 +525,7 @@ behavior (phone step sensor; motion-inferred sleep).
 | **Camera** | Two separate features. Progress photos are stored only in the app's private folder and are never transmitted. Meal photos, if you use photo meal logging, are sent to your configured AI provider to identify the food (see Section 1) and are not stored afterwards. |
 | **Notifications** (`POST_NOTIFICATIONS`) | Optional meal-logging reminders and weekly backup reminders. |
 | **Activity recognition** (`ACTIVITY_RECOGNITION`) | Reading the phone's hardware step counter. |
-| **Health Connect** (`health.READ_STEPS`, `health.READ_SLEEP`) | Pulling step and sleep data when you enable the Sleep shield. |
+| **Health Connect** (`health.READ_STEPS`, `health.READ_SLEEP`, `health.READ_WEIGHT`, `health.READ_BODY_FAT`, `health.WRITE_WEIGHT`) | Pulling step and sleep data when you enable the Sleep shield; reading weight and body fat, and writing the weigh-ins you type, when you connect Health Connect. |
 | **Exact alarms** (`SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM`) | Scheduling the optional blocking meal alarm at a specific time. |
 
 You can revoke any of these in Android Settings → Apps → E-HT
@@ -601,7 +617,7 @@ Nothing else about you is kept anywhere.
   voice, text and photo meal logging.
 - **Opt out of optional features** — Voice meal logging, text
   meal logging, photo meal logging (used only when you tap the camera button),
-  Health Connect reads (steps and sleep), email backup, leaderboards,
+  Health Connect (steps, sleep, weight and body fat), email backup, leaderboards,
   and notifications are all individually optional. The app remains functional with all
   of them disabled. Leaderboards themselves are all or nothing: turning
   them on shares everything Section 6 lists, and turning them off stops
