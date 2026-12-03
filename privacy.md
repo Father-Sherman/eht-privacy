@@ -509,21 +509,33 @@ entirely optional — the app works without any of them:
     and the body fat E-HT works out from your tape measurements.
 
 **On iPhone, Apple Health.** E-HT uses Apple Health (HealthKit) only
-for weight and body fat, and only if you tap **Connect** in
-**Settings → Apple Health** or **Fill in from Apple Health** when you
-first set up the app. Apple's Health sheet then lets you choose: E-HT
-asks to **read** your weight and body fat (for example from a smart
-scale that syncs to Apple Health) and to **write** the weigh-ins you
-type into E-HT. Steps and sleep are not read from Apple Health. Each
-side has its own switch in E-HT, and you can change what E-HT may
-read or write at any time in the Health app or in your iPhone's
+if you tap **Connect** in **Settings → Apple Health**, **Turn on
+Apple Health** in the steps card, **Connect sleep data**, or **Fill in
+from Apple Health** when you first set up the app. Apple's Health
+sheet then lets you choose, type by type, what E-HT may use:
+
+- **Read:** weight and body fat; steps (from your iPhone and an Apple
+  Watch or other apps, used as your step count in place of the phone's
+  own counter); sleep (for the Sleep shield); workouts from other apps;
+  meals from other apps (calories, protein, carbs and fat; off in E-HT
+  unless you turn it on); and water, resting heart rate, heart rate
+  variability, VO2 max, blood pressure, blood glucose, blood oxygen,
+  breathing rate, lean body mass, active and resting calories and
+  height, which are only shown to you.
+- **Write:** the weigh-ins, meals, workouts (with the calories E-HT
+  credits them), height, tape-measure body fat and waist you enter in
+  E-HT, changed or removed in Apple Health when you edit or delete
+  them in E-HT.
+
+Each part has its own switch in E-HT, and you can change what E-HT
+may read or write at any time in the Health app or in your iPhone's
 Settings → Health. Everything this section says about Health Connect
 below applies to Apple Health in the same way: it is read and used on
 your phone, never sent to the developer or any server (apart from
 your own email backup, if you set one up), never sent to the
-leaderboard server, and never used for advertising. Weigh-ins E-HT
-wrote to Apple Health stay there until you delete them in the Health
-app.
+leaderboard server, and never used for advertising. What E-HT wrote
+to Apple Health stays there until you delete it in the Health app or
+in E-HT.
 
 Health Connect data is read directly from Health Connect on your
 phone and used on your phone. Writing a weigh-in to Health Connect
@@ -569,7 +581,7 @@ motion-inferred sleep; typing your weight).
 | **Notifications** (`POST_NOTIFICATIONS`) | Optional meal-logging reminders and weekly backup reminders. |
 | **Activity recognition** (`ACTIVITY_RECOGNITION`) | Reading the phone's hardware step counter. |
 | **Health Connect** (`health.READ_STEPS`, `health.READ_SLEEP`, `health.READ_WEIGHT`, `health.READ_BODY_FAT`, `health.WRITE_WEIGHT`, `health.WRITE_BODY_FAT`, `health.READ_HEIGHT`, `health.WRITE_HEIGHT`, `health.READ_EXERCISE`, `health.WRITE_EXERCISE`, `health.READ_ACTIVE_CALORIES_BURNED`, `health.WRITE_ACTIVE_CALORIES_BURNED`, `health.READ_NUTRITION`, `health.WRITE_NUTRITION`, `health.READ_HYDRATION`, `health.READ_RESTING_HEART_RATE`, `health.READ_HEART_RATE_VARIABILITY`, `health.READ_VO2_MAX`, `health.READ_BLOOD_PRESSURE`, `health.READ_BLOOD_GLUCOSE`, `health.READ_OXYGEN_SATURATION`, `health.READ_RESPIRATORY_RATE`, `health.READ_BONE_MASS`, `health.READ_BODY_WATER_MASS`, `health.READ_LEAN_BODY_MASS`, `health.READ_BASAL_METABOLIC_RATE`) | Pulling step and sleep data when you enable the Sleep shield; reading weight and body fat, and writing the weigh-ins you type, when you connect Health Connect; bringing in and sending workouts and meals, sending height and tape body fat, and bringing in the other health readings, each behind its own switch. |
-| **Apple Health** (iPhone: read weight and body fat, write weight) | Reading weight and body fat, and writing the weigh-ins you type, when you connect Apple Health. |
+| **Apple Health** (iPhone: read weight, body fat, steps, sleep, workouts, meals, water, heart and the other readings listed above; write weight, meals, workouts, active calories, height, body fat and waist) | Reading and writing what the Health Connect section above lists for Apple Health, each behind its own switch, when you connect Apple Health. |
 | **Exact alarms** (`SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM`) | Scheduling the optional blocking meal alarm at a specific time. |
 
 You can revoke any of these in Android Settings → Apps → E-HT
@@ -661,7 +673,7 @@ Nothing else about you is kept anywhere.
   voice, text and photo meal logging.
 - **Opt out of optional features** — Voice meal logging, text
   meal logging, photo meal logging (used only when you tap the camera button),
-  Health Connect (steps, sleep, weight and body fat), Apple Health (weight and body fat), email backup, leaderboards,
+  Health Connect (steps, sleep, weight and body fat), Apple Health (steps, sleep, weight and body fat, workouts, meals and other readings), email backup, leaderboards,
   and notifications are all individually optional. The app remains functional with all
   of them disabled. Leaderboards themselves are all or nothing: turning
   them on shares everything Section 6 lists, and turning them off stops
