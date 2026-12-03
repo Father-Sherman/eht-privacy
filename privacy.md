@@ -506,10 +506,11 @@ entirely optional — the app works without any of them:
     written to Health Connect, and changed or removed there when you
     edit or delete it in E-HT.
   - **My weight and measurements** (sending) also writes your height
-    and the body fat E-HT works out from your tape measurements.
+    and the body fat E-HT works out from your tape measurements, and
+    removes that body fat when you delete the tape entry in E-HT.
 
 **On iPhone, Apple Health.** E-HT uses Apple Health (HealthKit) only
-if you tap **Connect** in **Settings → Apple Health**, **Turn on
+if you tap **Connect** in **Settings → Permissions**, **Turn on
 Apple Health** in the steps card, **Connect sleep data**, or **Fill in
 from Apple Health** when you first set up the app. Apple's Health
 sheet then lets you choose, type by type, what E-HT may use:
@@ -523,7 +524,8 @@ sheet then lets you choose, type by type, what E-HT may use:
   breathing rate, lean body mass, active and resting calories and
   height, which are only shown to you.
 - **Write:** the weigh-ins, meals, workouts (with the calories E-HT
-  credits them), height, tape-measure body fat and waist you enter in
+  credits them, only if you let E-HT write active energy), height,
+  tape-measure body fat and waist you enter in
   E-HT, changed or removed in Apple Health when you edit or delete
   them in E-HT.
 
@@ -673,7 +675,7 @@ Nothing else about you is kept anywhere.
   voice, text and photo meal logging.
 - **Opt out of optional features** — Voice meal logging, text
   meal logging, photo meal logging (used only when you tap the camera button),
-  Health Connect (steps, sleep, weight and body fat), Apple Health (steps, sleep, weight and body fat, workouts, meals and other readings), email backup, leaderboards,
+  Health Connect (steps, sleep, weight and body fat, workouts, meals and other readings), Apple Health (steps, sleep, weight and body fat, workouts, meals and other readings), email backup, leaderboards,
   and notifications are all individually optional. The app remains functional with all
   of them disabled. Leaderboards themselves are all or nothing: turning
   them on shares everything Section 6 lists, and turning them off stops
