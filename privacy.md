@@ -64,7 +64,7 @@ access to your unlocked phone.
 | Body measurements | Waist, neck, chest, hip, biceps, thigh circumferences, and body fat readings from a smart scale brought in from Health Connect or Apple Health |
 | Meals | Food name, portion size, kcal, protein, carbs, fat, timestamp, and (only if you turn it on) meals brought in from other apps through Health Connect |
 | Workouts | Activity type, duration, estimated kcal, timestamp, and (if you turn it on) workouts brought in from other apps through Health Connect |
-| Other health readings | Only if you turn on "Water, heart rate and other health data": water, resting heart rate, heart rate variability, VO2 max, blood pressure, blood glucose, blood oxygen, breathing rate, bone mass, body water, lean mass, active calories, resting metabolic rate and height, brought in from Health Connect |
+| Other health readings | Only if you turn on "Water, heart rate and other health data": water, resting heart rate, blood pressure, blood glucose, blood oxygen, breathing rate, body water, lean mass, active calories, resting metabolic rate and height, brought in from Health Connect |
 | Daily summaries | Total consumed / expended kcal per day, your "win / lose / neutral" sentiment |
 | Sleep history | Total sleep minutes per night, start and end times when available |
 | Step counts | Daily step totals from your phone's step sensor or Health Connect |
@@ -495,9 +495,8 @@ entirely optional — the app works without any of them:
     in other apps are copied into E-HT's food log. A meal you log in
     both places counts twice.
   - **Water, heart rate and other health data**: water, resting heart
-    rate, heart rate variability, VO2 max, blood pressure, blood
-    glucose, blood oxygen, breathing rate, bone mass, body water, lean
-    mass, active calories, resting metabolic rate and height are copied
+    rate, blood pressure, blood glucose, blood oxygen, breathing
+    rate, body water, lean mass, active calories, resting metabolic rate and height are copied
     into E-HT to show you. They never change E-HT's calorie numbers.
     Height is also used to fill in your profile when it is empty.
   - **My meals** and **My workouts** (sending): each meal and workout
@@ -582,7 +581,7 @@ motion-inferred sleep; typing your weight).
 | **Camera** | Two separate features. Progress photos are stored only in the app's private folder and are never transmitted. Meal photos, if you use photo meal logging, are sent to your configured AI provider to identify the food (see Section 1) and are not stored afterwards. |
 | **Notifications** (`POST_NOTIFICATIONS`) | Optional meal-logging reminders and weekly backup reminders. |
 | **Activity recognition** (`ACTIVITY_RECOGNITION`) | Reading the phone's hardware step counter. |
-| **Health Connect** (`health.READ_STEPS`, `health.READ_SLEEP`, `health.READ_WEIGHT`, `health.READ_BODY_FAT`, `health.WRITE_WEIGHT`, `health.WRITE_BODY_FAT`, `health.READ_HEIGHT`, `health.WRITE_HEIGHT`, `health.READ_EXERCISE`, `health.WRITE_EXERCISE`, `health.READ_ACTIVE_CALORIES_BURNED`, `health.WRITE_ACTIVE_CALORIES_BURNED`, `health.READ_NUTRITION`, `health.WRITE_NUTRITION`, `health.READ_HYDRATION`, `health.READ_RESTING_HEART_RATE`, `health.READ_HEART_RATE_VARIABILITY`, `health.READ_VO2_MAX`, `health.READ_BLOOD_PRESSURE`, `health.READ_BLOOD_GLUCOSE`, `health.READ_OXYGEN_SATURATION`, `health.READ_RESPIRATORY_RATE`, `health.READ_BONE_MASS`, `health.READ_BODY_WATER_MASS`, `health.READ_LEAN_BODY_MASS`, `health.READ_BASAL_METABOLIC_RATE`) | Pulling step and sleep data when you enable the Sleep shield; reading weight and body fat, and writing the weigh-ins you type, when you connect Health Connect; bringing in and sending workouts and meals, sending height and tape body fat, and bringing in the other health readings, each behind its own switch. |
+| **Health Connect** (`health.READ_STEPS`, `health.READ_SLEEP`, `health.READ_WEIGHT`, `health.READ_BODY_FAT`, `health.WRITE_WEIGHT`, `health.WRITE_BODY_FAT`, `health.READ_HEIGHT`, `health.WRITE_HEIGHT`, `health.READ_EXERCISE`, `health.WRITE_EXERCISE`, `health.READ_ACTIVE_CALORIES_BURNED`, `health.WRITE_ACTIVE_CALORIES_BURNED`, `health.READ_NUTRITION`, `health.WRITE_NUTRITION`, `health.READ_HYDRATION`, `health.READ_RESTING_HEART_RATE`, `health.READ_BLOOD_PRESSURE`, `health.READ_BLOOD_GLUCOSE`, `health.READ_OXYGEN_SATURATION`, `health.READ_RESPIRATORY_RATE`, `health.READ_BODY_WATER_MASS`, `health.READ_LEAN_BODY_MASS`, `health.READ_BASAL_METABOLIC_RATE`) | Pulling step and sleep data when you enable the Sleep shield; reading weight and body fat, and writing the weigh-ins you type, when you connect Health Connect; bringing in and sending workouts and meals, sending height and tape body fat, and bringing in the other health readings, each behind its own switch. |
 | **Apple Health** (iPhone: read weight, body fat, steps, sleep, workouts, meals, water, heart and the other readings listed above; write weight, meals, workouts, active calories, height, body fat and waist) | Reading and writing what the Health Connect section above lists for Apple Health, each behind its own switch, when you connect Apple Health. |
 | **Exact alarms** (`SCHEDULE_EXACT_ALARM`, `USE_EXACT_ALARM`) | Scheduling the optional blocking meal alarm at a specific time. |
 
