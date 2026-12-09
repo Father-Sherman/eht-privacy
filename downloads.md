@@ -8,6 +8,11 @@ permalink: /downloads/
 
 ## Android
 
+**[Get it on Google Play](https://play.google.com/store/apps/details?id=com.fathersherman.ehtweightloss)**
+is the easiest way, and it updates itself.
+
+Or install the APK directly:
+
 **[Download the APK](https://github.com/Father-Sherman/eht-privacy/releases/latest/download/eht-weight-loss.apk)**
 &nbsp;&nbsp;<small>currently v3.5.0</small>
 
@@ -34,46 +39,32 @@ without asking:
 You can turn the install permission back off afterwards. It is not
 needed again unless you update the same way.
 
-### You need your own AI key
+### An AI key is optional
 
-**No build includes an API key**, deliberately. A key baked into an app
-sits in the file in plaintext, and anyone with the file can read it out
-in seconds, so shipping one would mean handing my key to whoever wanted
-it.
-
-So the first thing to do after installing is add your own. It is free:
+Everyday foods log without one. A free key adds photo logging and
+reads harder meals. To add one, create a key and paste it into
+Settings → API keys:
 
 - **[Google AI Studio](https://aistudio.google.com/apikey)** is the
-  one the app is tuned for. Sign in, create a key, paste it into
-  Settings → API keys.
+  one the app is tuned for.
 - **[Groq](https://console.groq.com/keys)** and
   **[Mistral](https://console.mistral.ai/api-keys/)** also have free
   tiers and work as alternatives or backups.
 
-Until a key is in, everything that does not need AI still works:
-weight, steps, workouts, measurements, sleep, the charts and the
-streak. Only reading a meal from text, voice or a photo needs one.
-
-The Play Store build works the same way. It used to include a
-developer key for the first 24 hours so you could try things before
-signing up for anything, but that was withdrawn in September 2026:
-a key shipped inside an app can be read out of the file by anyone who
-has the file, which is not a thing you can fix by asking nicely.
+No build includes an API key. A key built into an app can be read
+out of the file by anyone who has it, so you bring your own.
 
 ## iPhone
 
-Not yet, and not because the app does not run. It does. The blocker
-is distribution: Apple will not let an iPhone install an app from a
-web link the way Android will. An app has to come through the App
-Store or TestFlight, and both need a paid Apple Developer account
-that does not exist for this project yet.
+**[Join the TestFlight beta](https://testflight.apple.com/join/Kc9EAbJj)**
 
-If that changes, this is where the TestFlight link will go.
+Install Apple's free TestFlight app first, then open the link on
+your iPhone. The App Store listing is on its way and will be linked
+here once Apple approves it.
 
 ## Which build should I use?
 
-Use the Play Store if the app is listed there and you just want it to
-work. Use this download if you want it without a Google account in
+Use the Play Store if you just want it to work. Use this download if you want it without a Google account in
 the loop, or you want the version with the full-screen meal alarm,
 which Play's policy does not allow for an app in this category.
 

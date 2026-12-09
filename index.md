@@ -5,8 +5,8 @@ title: E-HT Weight Loss
 
 # E-HT Weight Loss
 
-A personal Android weight-loss app built by Brad Sherman.
+A weight-loss app for Android and iPhone, built by Brad Sherman.
 
-- **[Download](./downloads/)** — the Android APK, and where the iPhone build stands.
+- **[Download](./downloads/)** — Google Play, the Android APK, and the iPhone beta.
 - **[Privacy Policy](./privacy/)** — what data the app uses, where it goes, and how to delete it.
 - **Contact**: [externalhypothalamus@gmail.com](mailto:externalhypothalamus@gmail.com)
