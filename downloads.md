@@ -22,6 +22,22 @@ Or install the APK directly:
      The version label above is prose and can go stale harmlessly;
      the link cannot. -->
 
+### Bleeding edge
+
+**[Download the newest build](https://github.com/Father-Sherman/eht-privacy/releases/download/edge/eht-weight-loss-edge.apk)**
+&nbsp;&nbsp;<small>edge: v3.5.3 (7bded83, 2026-12-22 14:14 UTC)</small>
+
+This is the latest work, published automatically after each change.
+It has passed the automated checks but has not always been tried on a
+phone first, so expect rough edges. The link above is the stable build
+and is the one to use unless you want to help test.
+
+- It installs over the stable build and keeps your data.
+- Going back to stable means uninstalling first, which removes your
+  data. Make a backup before you try it: Settings, then Backup.
+- The app's own "update available" card only follows stable builds,
+  so come back here for newer edge builds.
+
 
 Installing it takes a couple of taps more than the Play Store, because
 Android quite reasonably does not let a web page install software
