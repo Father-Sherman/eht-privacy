@@ -7,7 +7,7 @@ permalink: /privacy/
 # E-HT Weight Loss — Privacy Policy
 
 **Effective date:** May 27, 2026
-**Last updated:** December 3, 2026
+**Last updated:** December 22, 2026
 
 This document describes how the E-HT Weight Loss Android app
 ("the app") handles your data. It is written in plain English
@@ -20,9 +20,9 @@ them without legal training.
 
 Nearly everything you log in the app stays on your phone. The main
 data that leaves your device is the **text you type or speak when
-describing meals**, and, if you use photo meal logging, **the photo
-of the plate** (both sent to the AI provider you have configured,
-which identifies the food and estimates calories/macros). Progress
+describing meals or workouts**, and, if you use photo meal logging,
+**the photo of the plate** (sent to an AI provider you have added a key
+for, which identifies the food or activity and estimates calories). Progress
 photos are a different feature and stay on your phone, unless you
 choose to email your backups with photo backup turned on. The app
 also sends **crash and diagnostic reports** and
@@ -92,10 +92,14 @@ turned off in Settings. Email backup (Section 4) and leaderboards
 
 ### 1. Meal parsing — the AI provider you choose
 
-When you log a meal by voice or by typing a description, the
-**transcribed text** (never the audio) is sent to the AI provider
-you have configured, to extract structured nutrition data
-(food name, portion, calories, macros).
+When you log a meal or a workout by voice or by typing a description,
+the **text** (never the audio) is sent to an AI provider you have added
+a key for, to work out the food, portion and calories, or the activity
+and how long it took. Without a key, nothing is sent.
+
+Your phone's own speech recognizer turns your voice into text. Some
+phones do this on the phone. Others use Google's or Apple's servers,
+under their policies. The app never saves the audio.
 
 When you log a meal **from a photo**, the photo of the plate is
 sent as well. It goes first to a vision model, whose only job is to
@@ -103,16 +107,18 @@ name the foods it can see, and the resulting food names are then
 priced for calories the same way typed text is. Before it is sent
 the image is downscaled to at most 1024 pixels on its long edge and
 re-encoded as JPEG. It is used for that request and the review
-screen that follows it, and is not written to the app's database or
-added to your photo gallery.
+screen that follows it, and is not added to your photo gallery. If the
+AI can't answer, you can choose **Save photo for later**. The photo is
+then kept in the app's private folder until you log it or delete it.
 
-- **Sent**: the meal description text, plus the meal photo if you
-  use photo logging.
+- **Sent**: the meal or workout description text, plus the meal photo
+  if you use photo logging.
 - **Not sent**: your weight, profile, progress photos, or anything
   else. **Progress photos are a separate feature and are never sent
   to the AI provider.** (The only way they can leave your phone is
   inside an emailed backup, Section 4, which you control.)
-- **Receiver**: whichever provider you have selected in Settings.
+- **Receiver**: the provider you selected in Settings. If it can't
+  answer, the app tries any other provider you have added a key for.
   The choices are Google (Generative Language API), Groq, and
   Mistral. Google's use is subject to
   [Google's Generative AI Terms](https://policies.google.com/terms/generative-ai)
@@ -136,8 +142,8 @@ network call happens. You can re-show it any time via
 Photo logging has its own separate consent screen, shown the first
 time you tap the camera button and before any photo is taken or
 sent. It is deliberately not the same acceptance as the voice one,
-because the voice notice tells you the audio never leaves your
-device and photo logging is the opposite case. You can re-read it,
+because voice logging sends the AI only your words, while photo logging
+sends it the picture itself. You can re-read it,
 or make it appear again, under
 **Settings → About & Legal → Photo meal logging**. On iPhone the system
 camera and photo-library prompts carry the same explanation.
@@ -145,8 +151,8 @@ camera and photo-library prompts carry the same explanation.
 Photo logging only runs when you tap the camera button. If you never
 tap it, no photo is ever taken or sent.
 
-If you'd rather not have meal descriptions or photos leave your
-device, you can avoid voice, text and photo meal logging entirely.
+If you'd rather not have these descriptions or photos leave your
+device, you can avoid voice, text and photo logging entirely.
 Photo logging only runs when you tap the camera button, and you can
 log meals manually through the "Saved meals" flow, which performs no
 network calls.
@@ -577,8 +583,8 @@ motion-inferred sleep; typing your weight).
 
 | Permission | Why the app needs it |
 |---|---|
-| **Microphone** (`RECORD_AUDIO`) | Voice meal logging. Audio is processed on-device by Android's built-in speech recognizer and converted to text. The app never sees or stores the raw audio. |
-| **Camera** | Two separate features. Progress photos are stored only in the app's private folder and are never transmitted. Meal photos, if you use photo meal logging, are sent to your configured AI provider to identify the food (see Section 1) and are not stored afterwards. |
+| **Microphone** (`RECORD_AUDIO`) | Voice logging. The phone's own speech recognizer turns your voice into text, on the phone or on Google's or Apple's servers (see Section 1). The app never saves the audio. |
+| **Camera** | Two separate features. Progress photos are stored only in the app's private folder and are never transmitted. Meal photos, if you use photo meal logging, are sent to your configured AI provider to identify the food (see Section 1), and are kept only if you choose Save photo for later. |
 | **Notifications** (`POST_NOTIFICATIONS`) | Optional meal-logging reminders and weekly backup reminders. |
 | **Activity recognition** (`ACTIVITY_RECOGNITION`) | Reading the phone's hardware step counter. |
 | **Health Connect** (`health.READ_STEPS`, `health.READ_SLEEP`, `health.READ_WEIGHT`, `health.READ_BODY_FAT`, `health.WRITE_WEIGHT`, `health.WRITE_BODY_FAT`, `health.READ_HEIGHT`, `health.WRITE_HEIGHT`, `health.READ_EXERCISE`, `health.WRITE_EXERCISE`, `health.READ_ACTIVE_CALORIES_BURNED`, `health.WRITE_ACTIVE_CALORIES_BURNED`, `health.READ_NUTRITION`, `health.WRITE_NUTRITION`, `health.READ_HYDRATION`, `health.READ_RESTING_HEART_RATE`, `health.READ_BLOOD_PRESSURE`, `health.READ_BLOOD_GLUCOSE`, `health.READ_OXYGEN_SATURATION`, `health.READ_RESPIRATORY_RATE`, `health.READ_BODY_WATER_MASS`, `health.READ_LEAN_BODY_MASS`, `health.READ_BASAL_METABOLIC_RATE`) | Pulling step and sleep data when you enable the Sleep shield; reading weight and body fat, and writing the weigh-ins you type, when you connect Health Connect; bringing in and sending workouts and meals, sending height and tape body fat, and bringing in the other health readings, each behind its own switch. |
@@ -646,7 +652,7 @@ copies can stay in the server's backups for up to about 12 months
 
 **What the developer cannot delete for you:**
 
-- **Meal text and meal photos** you sent to your AI provider (Google,
+- **Meal text, workout text and meal photos** you sent to your AI provider (Google,
   Groq or Mistral) are held under that provider's own policy, with your
   own key. The developer never receives them. Ask the provider.
 - **Emailed backups** (Section 4) are in your own inbox. Delete them
@@ -671,7 +677,7 @@ Nothing else about you is kept anywhere.
 - **Revoke consent** — Settings → Voice meal logging → Reset
   re-shows the consent screen the next time you tap the
   microphone. To stop sending anything to an AI provider, avoid
-  voice, text and photo meal logging.
+  voice, text and photo logging, or remove your AI key.
 - **Opt out of optional features** — Voice meal logging, text
   meal logging, photo meal logging (used only when you tap the camera button),
   Health Connect (steps, sleep, weight and body fat, workouts, meals and other readings), Apple Health (steps, sleep, weight and body fat, workouts, meals and other readings), email backup, leaderboards,
@@ -690,8 +696,8 @@ Nothing else about you is kept anywhere.
   (Section 6) send only a win, loss or neither for each day, your
   streak, and the figures Section 6 lists (percentages, counts, totals,
   averages and lift estimates, never your weight or step counts). (Meal
-  descriptions, and meal photos if you use photo logging, do go to
-  the AI provider you choose. That is Section 1 above.)
+  and workout descriptions, and meal photos if you use photo logging,
+  do go to an AI provider you have added a key for. That is Section 1 above.)
 - ❌ Show advertising
 - ❌ Track you across apps or websites
 - ❌ Use cookies or device-tracking identifiers
