@@ -130,9 +130,9 @@ then kept in the app's private folder until you log it or delete it.
   developer-provided key that gave you 24 hours before you had to add
   your own; that was withdrawn in September 2026, because a key inside
   an app can be read out of the file by anyone who has the file.
-  Meal logging asks you for a key the first time you use it and tells
-  you where to get a free one; everything that does not need AI works
-  without one.
+  You don't need a key to log common foods. To log from a photo or
+  read harder meals, you add your own key, and the app shows you where
+  to get a free one.
 
 A consent screen explaining this appears the first time you tap
 the microphone button; you must accept before any audio capture or
@@ -145,7 +145,7 @@ sent. It is deliberately not the same acceptance as the voice one,
 because voice logging sends the AI only your words, while photo logging
 sends it the picture itself. You can re-read it,
 or make it appear again, under
-**Settings → About & Legal → Photo meal logging**. On iPhone the system
+**Settings → Photo meal logging**. On iPhone the system
 camera and photo-library prompts carry the same explanation.
 
 Photo logging only runs when you tap the camera button. If you never
