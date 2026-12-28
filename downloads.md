@@ -35,8 +35,9 @@ and is the one to use unless you want to help test.
 - It installs over the stable build and keeps your data.
 - Going back to stable means uninstalling first, which removes your
   data. Make a backup before you try it: Settings, then Backup.
-- The app's own "update available" card only follows stable builds,
-  so come back here for newer edge builds.
+- Once installed, it checks about once a day and shows a card on Home
+  when there is a newer edge build. To stop that, go to Settings, Check
+  for updates, and turn off Get bleeding edge builds.
 
 
 Installing it takes a couple of taps more than the Play Store, because
