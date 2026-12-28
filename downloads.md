@@ -25,7 +25,7 @@ Or install the APK directly:
 ### Bleeding edge
 
 **[Download the newest build](https://github.com/Father-Sherman/eht-privacy/releases/download/edge/eht-weight-loss-edge.apk)**
-&nbsp;&nbsp;<small>edge: v4.0.0 (959940a, 2026-12-27 23:31 UTC)</small>
+&nbsp;&nbsp;<small>edge: v4.0.0 (cdcc91a, 2026-12-28 20:14 UTC)</small>
 
 This is the latest work, published automatically after each change.
 It has passed the automated checks but has not always been tried on a
