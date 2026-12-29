@@ -23,8 +23,8 @@ data that leaves your device is the **text you type or speak when
 describing meals or workouts**, and, if you use photo meal logging,
 **the photo of the plate** (sent to an AI provider you have added a key
 for, which identifies the food or activity and estimates calories). Progress
-photos are a different feature and stay on your phone, unless you
-choose to email your backups with photo backup turned on. The app
+photos are a different feature. They stay on your phone and in the
+backups you make, and leave it only if you email or share a backup. The app
 also sends **crash and diagnostic reports** and
 any **feedback you submit (with a reply-to email address, so the
 developer can respond)** to an error-tracking service (Sentry) —
@@ -276,9 +276,9 @@ scheduled backup.
 
 - **Sent**: your full backup file (the same JSON as **Export all
   data**: profile, weights, measurements, meals, workouts, daily
-  summaries, sleep and steps), attached to an email. If you have also
-  turned on **photo backup**, the file includes smaller copies of your
-  progress photos. API keys and other credentials are never included.
+  summaries, sleep and steps), attached to an email. The file
+  includes smaller copies of your progress photos (unless they make it
+  too big to email). API keys and other credentials are never included.
 - **Receiver**: [Resend](https://resend.com), a mail-delivery service,
   which delivers it to the address you entered. The email passes
   through Resend's systems and is then held by your own email
@@ -401,7 +401,7 @@ they are, not calculated into something else.
 
 **Each time you agree, everything is turned on.** That is when you
 first turn leaderboards on, when you get your account back on a new
-phone with your recovery code, and when you agree again after the
+phone with your recovery code or a backup, and when you agree again after the
 leaderboard terms change (E-HT shows the screen again and sends
 nothing new until you agree). There is no way to keep leaderboards on
 and stop sharing one part. The only way to stop sharing is to turn
@@ -430,8 +430,10 @@ other health readings, or any other Health Connect value.
   account with no email, password or real name. Its sign-in key and its
   **recovery code** stay in your phone's secure storage. The sign-in key
   is never put in backups or sent anywhere else. The recovery code is
-  also written into your data export (Section 4), so you can find it
-  there; restoring a backup never uses it to sign a phone in. You can
+  also written into your backups (Section 4). Restoring a backup made
+  while leaderboards were on turns them back on, and E-HT says so before
+  you confirm. If the leaderboard terms have changed since you agreed,
+  E-HT shows them and sends nothing until you agree. You can
   see the code any time in **Settings → Leaderboards → Show my recovery
   code**. Save a copy
   somewhere else too: on a new phone it gets your account back (and the
@@ -586,7 +588,7 @@ motion-inferred sleep; typing your weight).
 | Permission | Why the app needs it |
 |---|---|
 | **Microphone** (`RECORD_AUDIO`) | Voice logging. The phone's own speech recognizer turns your voice into text, on the phone or on Google's or Apple's servers (see Section 1). The app never saves the audio. |
-| **Camera** | Two separate features. Progress photos are stored only in the app's private folder and are never transmitted. Meal photos, if you use photo meal logging, are sent to your configured AI provider to identify the food (see Section 1), and are kept only if you choose Save photo for later. |
+| **Camera** | Two separate features. Progress photos are stored in the app's private folder and in the backups you make, and leave your phone only if you email or share a backup. Meal photos, if you use photo meal logging, are sent to your configured AI provider to identify the food (see Section 1), and are kept only if you choose Save photo for later. |
 | **Notifications** (`POST_NOTIFICATIONS`) | Optional meal-logging reminders and weekly backup reminders. |
 | **Activity recognition** (`ACTIVITY_RECOGNITION`) | Reading the phone's hardware step counter. |
 | **Health Connect** (`health.READ_STEPS`, `health.READ_SLEEP`, `health.READ_WEIGHT`, `health.READ_BODY_FAT`, `health.WRITE_WEIGHT`, `health.WRITE_BODY_FAT`, `health.READ_HEIGHT`, `health.WRITE_HEIGHT`, `health.READ_EXERCISE`, `health.WRITE_EXERCISE`, `health.READ_ACTIVE_CALORIES_BURNED`, `health.WRITE_ACTIVE_CALORIES_BURNED`, `health.READ_NUTRITION`, `health.WRITE_NUTRITION`, `health.READ_HYDRATION`, `health.READ_RESTING_HEART_RATE`, `health.READ_BLOOD_PRESSURE`, `health.READ_BLOOD_GLUCOSE`, `health.READ_OXYGEN_SATURATION`, `health.READ_RESPIRATORY_RATE`, `health.READ_BODY_WATER_MASS`, `health.READ_LEAN_BODY_MASS`, `health.READ_BASAL_METABOLIC_RATE`) | Pulling step and sleep data when you enable the Sleep shield; reading weight and body fat, and writing the weigh-ins you type, when you connect Health Connect; bringing in and sending workouts and meals, sending height and tape body fat, and bringing in the other health readings, each behind its own switch. |
